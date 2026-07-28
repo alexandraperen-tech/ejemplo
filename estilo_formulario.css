@@ -1,0 +1,425 @@
+/* ==========================================================================
+   ESTILOS BASE E INTERFAZ RESPONSIVA
+   ========================================================================== */
+html {
+  font-size: 16px;
+}
+
+body, html {
+  background-color: #1c1917; /* Carbón cálido */
+  font-family: 'Inter', sans-serif !important;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+.apple-grid-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #1c1917;
+}
+
+/* Ajustes del Logotipo */
+.logo {
+  width: 70px !important;  
+  height: auto !important;
+  display: block;
+  margin-top: 0rem !important;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2)); 
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.03);
+}
+
+#navbarText {
+  flex-grow: 0 !important; 
+  width: auto !important;  
+  margin-left: 0rem !important;
+}
+
+.navbar-brand {
+  margin-right: 15px !important; 
+  display: flex !important;
+  align-items: center !important;
+}
+
+.nav-link {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;      
+  font-size: 0.95rem !important;        
+  color: #1c1c1e !important;            
+  letter-spacing: 0.05em !important;
+  transition: color 0.25s ease !important;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;           
+  text-shadow: 0 1px 4px rgba(0,0,0,0.1); 
+}
+
+.navbar {
+  background-color: #FCD116 !important;
+  width: 100%;
+  z-index: 10;
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px); 
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); 
+  padding: 15px 20px !important; 
+}
+
+.container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.navbar-collapse {
+  width: 100%;
+}
+
+.navbar-nav {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  flex-direction: column !important; 
+  gap: 15px !important; 
+  padding: 20px 0 10px 0 !important; 
+  width: 100%;
+  text-align: center;
+}
+
+/* SECCIÓN DE LAYOUT */
+.seccion-estudio-layout {
+  width: 100%;
+  padding: 40px 0; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #00334F; 
+  box-sizing: border-box;
+  flex-grow: 1;
+}
+
+.layout-grid {
+  max-width: 1200px; 
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px; 
+  align-items: start; 
+  padding: 0 20px; 
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.guia-texto-space h2 {
+  font-size: calc(1.8rem + 1.5vw); 
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin-bottom: 20px; 
+  color: #ffffff;
+}
+
+.guia-texto-descripcion {
+  font-size: 1.05rem !important;
+  line-height: 1.6 !important; 
+  color: rgba(255, 255, 255, 0.7) !important; 
+  max-width: 100%; 
+}
+
+.text-highlight-white {
+  color: #ffffff !important;
+  font-weight: 600; 
+}
+
+/* LOGOTIPOS DE CONFIANZA */
+.trust-badges-container {
+  border-top: 1px solid rgba(255, 255, 255, 0.08); 
+  padding-top: 25px; 
+  margin-top: 35px !important; 
+  animation: logoFadeIn 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.trust-title {
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  color: rgba(255, 255, 255, 0.35) !important;
+  margin-bottom: 20px !important; 
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.trust-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; 
+  align-items: flex-start; 
+  justify-content: center;
+}
+
+.trust-logo-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  height: 50px; 
+  width: 100%;                  
+}
+
+.trust-logo {
+  max-height: 100%;             
+  width: auto;                  
+  max-width: 180px; 
+  object-fit: contain;          
+  opacity: 0.3; 
+  filter: grayscale(100%) brightness(180%); 
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.trust-logo-wrapper:hover .trust-logo {
+  opacity: 0.75;
+  filter: grayscale(0%) brightness(100%);
+  transform: scale(1.04);
+}
+
+@keyframes logoFadeIn {
+  from { opacity: 0; transform: translateY(15px); } 
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TARJETA DEL FORMULARIO Y CAMPOS */
+.form-abstract-card {
+  background-color: #6a89a7; 
+  border: none !important; 
+  border-radius: 24px; 
+  padding: 25px; 
+  width: 100%;
+  box-sizing: border-box;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); 
+}
+
+.form-control, .form-select {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important; 
+  color: #ffffff !important;
+  border-radius: 10px !important; 
+  padding: 10px 14px !important; 
+  font-size: 0.95rem;
+  transition: all 0.25s ease;
+}
+
+.form-select option {
+  background-color: #2e2520 !important;
+  color: #ffffff !important;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: #faca0c !important;
+  background-color: rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 0 0 4px rgba(250, 202, 12, 0.2) !important; 
+}
+
+.text-secondary {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.form-check-input { background-color: rgba(0,0,0,0.3) !important; border-color: rgba(255, 255, 255, 0.2) !important; cursor: pointer; }
+.form-check-input:checked { background-color: #faca0c !important; border-color: #faca0c !important; }
+
+.msg-error {
+  color: #fca5a5;
+  font-size: 0.8rem;
+  margin-top: 5px; 
+  display: none;
+  font-weight: 500;
+}
+
+/* EFECTO DE ANIMACIÓN DE ERROR EN JS */
+.shake-error {
+  animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.btn-submit {
+  background-color: #faca0c; 
+  border: none; 
+  color: #1c1c1e;
+  font-weight: 700; 
+  padding: 14px; 
+  border-radius: 10px; 
+  width: 100%;
+  font-size: 1rem; 
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(250, 202, 12, 0.3); 
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  animation: pulsoCTA 2.5s infinite ease-in-out;
+}
+
+.btn-submit:hover { 
+  background-color: #ffffff; 
+  color: #2e2520;
+  transform: translateY(-2px); 
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2); 
+}
+
+@keyframes pulsoCTA {
+  0% { box-shadow: 0 4px 15px rgba(250, 202, 12, 0.2); }
+  50% { box-shadow: 0 4px 25px rgba(250, 202, 12, 0.5); }
+  100% { box-shadow: 0 4px 15px rgba(250, 202, 12, 0.2); }
+}
+
+.required-dot { color: #faca0c; margin-left: 2px; } 
+
+/* FOOTER */
+.apple-footer {
+  background-color: #0F0F11 !important;
+  color: #9ca3af;
+  padding: 50px 0 30px 0; 
+  font-size: 0.8rem; 
+  border-top: 1px solid rgba(255, 255, 255, 0.06); 
+}
+
+.apple-footer-wrapper {
+  max-width: 1200px; 
+  margin: 0 auto;
+  padding: 0 20px; 
+}
+
+.apple-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px; 
+  padding-bottom: 30px; 
+  border-bottom: 1px solid #333333; 
+}
+
+.apple-footer-col h3 {
+  color: #ffffff;
+  font-size: 0.8rem; 
+  font-weight: 600;
+  margin-bottom: 12px; 
+  letter-spacing: 0.02em;
+}
+
+.apple-footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.apple-footer-col ul li {
+  margin-bottom: 10px; 
+}
+
+.apple-footer-col ul li a {
+  color: #9ca3af;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.apple-footer-col ul li a:hover {
+  color: #FCD116;
+  transform: translateX(4px); 
+}
+
+.apple-footer-base {
+  padding-top: 25px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px; 
+  text-align: center;
+  color: #6b7280;
+}
+
+.apple-footer-legal a {
+  color: #86868b;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+.apple-footer-legal a:hover {
+  color: #FCD116;
+}
+
+/* MEDIA QUERIES */
+@media (min-width: 992px) {
+  .layout-grid {
+    padding: 0 40px;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+  .form-abstract-card {
+    padding: 40px;
+  }
+  .apple-footer-grid { 
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px; 
+  }
+  .apple-footer-base { 
+    flex-direction: row; 
+    justify-content: space-between;
+    text-align: left;
+    gap: 0;
+  }
+  .trust-grid {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 36px;
+  }
+  .navbar {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    height: 80px !important; 
+  }
+  .container {
+    height: 100% !important;
+    justify-content: center !important;
+  }
+  .navbar-collapse {
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    width: auto;
+  }
+  .navbar-nav {
+    flex-direction: row !important; 
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  .nav-link {
+    margin-left: 18px; 
+    margin-right: 18px; 
+    line-height: 80px !important; 
+  }
+  .guia-texto-descripcion {
+    max-width: 460px; 
+  }
+  .trust-title {
+    text-align: left;
+  }
+  .trust-logo-wrapper {
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,628 @@
+    /* ==========================================================================
+       1. MOTOR ELÁSTICO PROPORCIONAL Y ACTIVACIÓN DE MEDIDAS RELATIVAS (RAÍZ RÍGIDA)
+       ========================================================================== */
+    html {
+      font-size: 16px; /* Tamaño base rígido obligatorio */
+      background-color: #000000; 
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      background-color: #000000; 
+      overflow-x: hidden;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html, h1, h2, h3, p, a, button, span, div {
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    /* Contenedor principal estilo Apple */
+    .apple-grid-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem; /* 12px / 16 */                 
+      padding: 0;
+      width: 100%;
+      box-sizing: border-box;
+      background-color: #ffffff;
+    }
+
+    /* ==========================================================================
+       NAVBAR CLONADA DE INDEX.HTML (Migrada a rem)
+       ========================================================================== */
+    .logo {
+      width: 5rem !important; /* 80px / 16 */ 
+      height: auto !important;
+      display: block;
+      margin-top: 0rem !important;
+      filter: drop-shadow(0 0.125rem 0.5rem rgba(0,0,0,0.2)); /* 2px 8px */
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.03);
+    }
+
+    #navbarText {
+      flex-grow: 0 !important; 
+      width: auto !important;  
+      margin-left: 0rem !important;
+    }
+      
+    .navbar-brand {
+      margin-right: 0.9375rem !important; /* 15px / 16 */
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    .nav-link {
+      font-weight: 600 !important;      
+      font-size: 0.95rem !important;        
+      color: #1c1c1e !important;            
+      letter-spacing: 0.05em !important;
+      transition: color 0.25s ease !important;
+    }
+
+    .nav-link:hover {
+      color: #ffffff !important;           
+      text-shadow: 0 0.0625rem 0.25rem rgba(0,0,0,0.1); /* 1px 4px */
+    }
+
+    .navbar {
+      background-color: #FCD116 !important;
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1050;
+      backdrop-filter: blur(0.75rem); /* 12px / 16 */
+      -webkit-backdrop-filter: blur(0.75rem); 
+      border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.2); /* 1px / 16 */
+      padding: 0.9375rem 1.25rem !important; /* 15px 20px */
+    }
+
+    .container {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+    }
+
+    .navbar-collapse {
+      width: 100%;
+    }
+
+    .navbar-nav {
+      font-weight: 600 !important;
+      display: flex !important;
+      flex-direction: column !important; 
+      gap: 0.9375rem; /* 15px / 16 */
+      padding: 1.25rem 0 0.625rem 0 !important; /* 20px 0 10px 0 */
+      width: 100%;
+      text-align: center;
+    }
+
+    .nav-link {
+      padding: 0.5rem 0 !important; /* 8px / 16 */
+      line-height: 1.4 !important; 
+    }
+
+    .navbar-spacer {
+      height: 5rem; /* 80px / 16 */
+      background-color: #0b0b0c;
+    }
+
+    /* ==========================================================================
+       SECCIÓN 1: CARRUSEL PREMIUM
+       ========================================================================== */
+    .hero-fullscreen-viewport {
+      height: calc(100vh - 5rem); /* 80px */
+      background: radial-gradient(circle, #161617 0%, #0b0b0c 100%);
+      position: relative;
+    }
+
+    .carousel, .carousel-inner, .carousel-item {
+      height: 100%;
+    }
+
+    .carousel-item {
+      opacity: 0 !important;
+      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1) !important;
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      width: 100%;
+      display: block !important;
+      z-index: 1;
+    }
+    .carousel-item.active {
+      opacity: 1 !important;
+      z-index: 2;
+      position: relative !important;
+    }
+
+    .slide-visual-wrapper {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .giant-bg-mask-text {
+      font-size: calc(3.5rem + 7vw); /* Fórmula tipográfica fluida controlada por visor */
+      font-weight: 800;
+      line-height: 1;
+      text-align: center;
+      color: #141416;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      opacity: 0.85;
+      z-index: 1;
+      transform: scale(0.92) translate3d(0, 0, 0);
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .carousel-item.active .giant-bg-mask-text {
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    .floating-hero-render {
+      position: absolute;
+      width: 75%;
+      max-width: 38.75rem; /* 620px / 16 */
+      height: auto;
+      object-fit: contain;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(0.95) translate3d(0.9375rem, 0, 0); /* 15px */
+      transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
+      will-change: transform, opacity;
+    }
+    .carousel-item.active .floating-hero-render {
+      opacity: 1;
+      transform: scale(1) translate3d(0, 0, 0);
+    }
+
+    .carousel-indicators {
+      margin-bottom: 3.125rem !important; /* 50px / 16 */
+      gap: 1.25rem; /* 20px / 16 */
+      z-index: 15 !important;
+    }
+    .carousel-indicators [data-bs-target] {
+      width: 5rem !important; /* 80px / 16 */           
+      height: 0.3125rem !important; /* 5px / 16 */           
+      background-color: rgba(255, 255, 255, 0.35) !important; 
+      border: none !important;
+      border-top: 0.625rem solid transparent !important; /* 10px */   
+      border-bottom: 0.625rem solid transparent !important; /* 10px */
+      transition: background-color 0.4s ease, transform 0.4s ease !important;
+    }
+    .carousel-indicators .active {
+      background-color: #FCD116 !important;
+      transform: scaleY(1.4);
+    }
+
+    .scroll-indicator-hint {
+      position: absolute;
+      bottom: 0.9375rem; /* 15px / 16 */
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.625rem; /* 10px / 16 */
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #444446;
+      z-index: 10;
+      animation: pulseHint 2.5s infinite ease-in-out;
+    }
+    @keyframes pulseHint {
+      0%, 100% { opacity: 0.3; transform: translate(-50%, 0); }
+      50% { opacity: 0.7; transform: translate(-50%, 0.375rem); } /* 6px */
+    }
+
+    /* ==========================================================================
+       SECCIÓN 2: DETALLES Y HITOS TÉCNICOS
+       ========================================================================== */
+    .details-scroll-container {
+      padding: 7.5rem 8%; /* 120px / 16 */
+      background-color: #0b0b0c;
+      border-top: 0.0625rem solid #1c1c1e; /* 1px / 16 */
+    }
+
+    .stats-layout-grid {
+      display: grid;
+      grid-template-columns: 1fr; /* Bloque vertical en móvil */
+      gap: 3.75rem; /* 60px / 16 */
+    }
+
+    .sub-brand-label {
+      font-size: 0.625rem; /* 10px / 16 */
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #86868b;
+      margin-bottom: 0.75rem; /* 12px / 16 */
+      font-weight: 500;
+    }
+
+    .main-title-dynamic {
+      font-size: calc(1.75rem + 1.8vw); /* Fórmula fluida para títulos adaptables */
+      font-weight: 200;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.375rem; /* 6px / 16 */
+      color: #ffffff;
+    }
+
+    .price-subtle-indicator {
+      font-size: 0.9375rem; /* 15px / 16 */
+      font-weight: 400;
+      color: #aeaeae;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5625rem; /* 25px / 16 */
+    }
+    .price-subtle-indicator span {
+      color: #FCD116;
+      font-weight: 500;
+    }
+
+    .description-dynamic {
+      color: #a1a1a6;
+      font-size: 0.9375rem; /* 15px / 16 */
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    .technical-data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem; /* 40px / 16 */
+    }
+    .tech-metric-val { font-size: 2rem; font-weight: 200; color: #ffffff; } /* 32px */
+    .tech-metric-lbl { font-size: 0.6875rem; color: #86868b; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 0.25rem; } /* 11px / 4px */
+
+    .smooth-fade-target {
+      transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: opacity, transform;
+    }
+    .smooth-fade-hidden {
+      opacity: 0;
+      transform: translateY(0.625rem); /* 10px / 16 */
+    }
+
+    /* ==========================================================================
+       SECCIÓN 3: EXPERIENCIA DE COLOR
+       ========================================================================== */
+    .color-experience-section {
+      background-color: #111112;
+      padding: 5rem 5%; /* 80px / 16 */
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .color-split-wrapper {
+      display: grid;
+      grid-template-columns: 1fr; /* Bloque vertical en móvil */
+      gap: 2.5rem; /* 40px / 16 */
+      align-items: center;
+      width: 100%;
+    }
+
+    #color-dynamic-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem; /* 20px / 16 */
+      margin-top: 0.9375rem; /* 15px / 16 */
+    }
+
+    .color-list-item-btn {
+      width: 5.625rem !important; /* 90px / 16 */
+      height: 5.625rem !important; /* 90px / 16 */
+      border-radius: 50% !important;
+      border: 0.1875rem solid transparent !important; /* 3px / 16 */
+      cursor: pointer;
+      background-position: center;
+      background-size: cover;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+      padding: 0;
+      outline: none;
+    }
+    .color-list-item-btn:hover {
+      transform: scale(1.08);
+    }
+    .color-list-item-btn.active {
+      border-color: #FCD116 !important;
+      transform: scale(1.12);
+      box-shadow: 0 0 1.25rem rgba(252, 209, 22, 0.6); /* 20px */
+    }
+
+    .color-showcase-viewport {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+    }
+    .color-showcase-viewport img {
+      width: 100%;
+      max-width: 68.75rem; /* 1100px / 16 */
+      height: auto;
+      object-fit: contain;
+      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: opacity, filter;
+    }
+
+    /* ==========================================================================
+       SECCIÓN 4: SIMULADOR DE RAYOS X
+       ========================================================================== */
+    .xray-interactive-section {
+      background-color: #0b0b0c;
+      padding: 7.5rem 8%; /* 120px / 16 */
+      border-top: 0.0625rem solid #1c1c1e; /* 1px / 16 */
+      text-align: center;
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .xray-layers-container {
+      position: relative;
+      width: 100%;
+      max-width: 55rem; /* 880px / 16 */
+      margin: 0 auto 2.8125rem auto; /* 45px / 16 */
+      aspect-ratio: 16 / 9;
+      background-color: #111112;
+      border-radius: 0.25rem; /* 4px / 16 */
+      overflow: hidden;
+    }
+
+    .xray-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 1.875rem; /* 30px / 16 */
+      box-sizing: border-box;
+      will-change: opacity;
+      transition: opacity 0.15s linear;
+    }
+
+    .xray-slider-controller {
+      width: 100%;
+      max-width: 27.5rem; /* 440px / 16 */
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem; /* 14px / 16 */
+    }
+    .xray-range-input {
+      width: 100%;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none; 
+      background: #222224;
+      height: 0.25rem; /* 4px / 16 */
+      border-radius: 0.125rem; /* 2px / 16 */
+      outline: none;
+    }
+    .xray-range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 2.8125rem; /* 45px / 16 */
+      height: 0.75rem; /* 12px / 16 */
+      background: #FCD116;
+      cursor: pointer;
+      border-radius: 0.0625rem; /* 1px / 16 */
+      transition: transform 0.2s ease;
+    }
+    .xray-range-input::-webkit-slider-thumb:active {
+      transform: scaleY(1.3);
+    }
+    .xray-slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6875rem; /* 11px / 16 */
+      color: #636366;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .xray-slider-labels span { transition: color 0.3s ease; }
+    .xray-slider-labels span.active-mode { color: #ffffff; font-weight: 500; }
+    
+    /* Aliados de Confianza */
+    .trust-badges-container {
+      margin-top: 5rem; /* 80px / 16 */
+      border-top: 0.0625rem solid #1c1c1e; /* 1px / 16 */
+      padding-top: 2.5rem; /* 40px / 16 */
+    }
+    .trust-title {
+      font-size: 0.625rem; /* 10px / 16 */
+      letter-spacing: 0.2em;
+      color: #86868b;
+      margin-bottom: 1.5625rem; /* 25px / 16 */
+    }
+    .trust-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9375rem; /* 15px / 16 */
+      justify-content: flex-start;
+    }
+    .trust-logo-wrapper a {
+      font-size: 0.6875rem; /* 11px / 16 */
+      color: #aeaeae;
+      background-color: #111112;
+      padding: 0.5rem 1.125rem; /* 8px 18px */
+      border: 0.0625rem solid #1c1c1e; /* 1px / 16 */
+      display: inline-block;
+      text-decoration: none;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+    .trust-logo-wrapper a:hover {
+      border-color: #FCD116;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       FOOTER ORIGINAL (Migrado a rem)
+       ========================================================================== */
+    .apple-footer {
+      background-color: #0F0F11 !important;
+      color: #9ca3af;
+      padding: 4.375rem 0 1.875rem 0; /* 70px 0 30px 0 */
+      font-size: 0.8125rem; /* 13px / 16 */
+      border-top: 0.0625rem solid rgba(255, 255, 255, 0.06);
+    }
+
+    .apple-footer-wrapper {
+      max-width: 75rem; /* 1200px / 16 */
+      margin: 0 auto;
+      padding: 0 1.5rem; /* 24px / 16 */
+    }
+
+    .apple-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr); /* 2 columnas en mobile por defecto */
+      gap: 1.875rem; /* 30px / 16 */
+      padding-bottom: 2.5rem; /* 40px / 16 */
+      border-bottom: 0.0625rem solid #333333; /* 1px / 16 */
+    }
+
+    .apple-footer-col h3 {
+      color: #ffffff;
+      font-size: 0.75rem; /* 12px / 16 */
+      font-weight: 600;
+      margin-bottom: 0.75rem; /* 12px / 16 */
+      letter-spacing: 0.02em;
+    }
+
+    .apple-footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .apple-footer-col ul li {
+      margin-bottom: 0.75rem; /* 12px / 16 */
+    }
+
+    .apple-footer-col ul li a {
+      color: #9ca3af;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+
+    .apple-footer-col ul li a:hover {
+      color: #FCD116;
+      transform: translateX(0.25rem); /* 4px / 16 */
+    }
+
+    .apple-footer-base {
+      padding-top: 1.5625rem; /* 25px / 16 */
+      display: flex;
+      flex-direction: column; 
+      align-items: center; 
+      gap: 0.9375rem; /* 15px / 16 */
+      text-align: center; 
+      color: #6b7280;
+    }
+
+    .apple-footer-legal a {
+      color: #86868b;
+      text-decoration: none;
+      margin-left: 0.9375rem; /* 15px / 16 */
+    }
+
+    .apple-footer-legal a:hover {
+      color: #FCD116;
+    }
+
+    /* ==========================================================================
+       2. GRILLAS DE RESILIENCIA ANTE MODIFICACIONES DE VENTANA ACTIVA
+       ========================================================================== */
+    /* Breakpoint 40rem (640px) o superior */
+    @media (min-width: 40rem) {
+      .apple-footer-grid { 
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 2rem; /* 32px */
+      }
+      .apple-footer-base { 
+        flex-direction: row; 
+        justify-content: space-between;
+        text-align: left;
+        gap: 0;
+      }
+    }
+
+    /* Breakpoint de escritorio coordinado en rem (62rem equivalente a 992px apróx) */
+    @media (min-width: 62rem) {
+      .navbar {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        height: 5rem !important; /* 80px / 16 */
+      }
+      .container {
+        height: 100% !important;
+        justify-content: center !important;
+      }
+      .navbar-collapse {
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        width: auto;
+      }
+      .navbar-nav {
+        flex-direction: row !important; 
+        gap: 0 !important;
+        padding: 0 !important;
+      }
+      .nav-link {
+        margin-left: 1.125rem; /* 18px / 16 */
+        margin-right: 1.125rem;
+        line-height: 5rem !important; /* 80px */
+      }
+      .navbar-spacer {
+        height: 5rem;
+      }
+      .stats-layout-grid { 
+        grid-template-columns: 1fr 1.2fr; 
+        gap: 6.25rem; /* 100px / 16 */
+      }
+      .color-split-wrapper { 
+        grid-template-columns: 0.5fr 1.5fr; 
+      }
+      
+      /* Consolidación de seguridad simétrica del layout */
+      .apple-footer-wrapper, 
+      .stats-layout-grid, 
+      .color-split-wrapper {
+        max-width: 75rem; /* 1200px o similar de seguridad elástica */
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
+
+    @media (max-width: 61.9375rem) {
+      .navbar-spacer { height: 4.625rem; } /* 74px / 16 */
+    }
+
+    /* ==========================================================================
+       3. MECANISMO DE COMPENSACIÓN PARA INCREMENTOS CRÍTICOS E HIPER-ESCALABILIDAD
+       ========================================================================== */
+    @media (min-width: 110rem) { html { font-size: 22px; } }
+    @media (min-width: 150rem) { html { font-size: 30px; } }
+    @media (min-width: 190rem) { html { font-size: 38px; } }
+    @media (min-width: 240rem) { html { font-size: 48px; } }
+    @media (min-width: 290rem) { html { font-size: 58px; } }
+    @media (min-width: 340rem) { html { font-size: 80px; } } /* Captura extrema del límite 500% */

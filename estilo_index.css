@@ -1,0 +1,610 @@
+    /* ==========================================================================
+       1. MOTOR ELÁSTICO GLOBAL (TODAS LAS MEDIDAS CONVERTIDAS ESTRICTAMENTE A REM)
+       ========================================================================== */
+    html {
+      font-size: 16px; /* Base rígida controlada */
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    *, *:before, *:after {
+      box-sizing: inherit;
+    }
+
+    body {
+      background-color: #000000; 
+      overflow-x: hidden;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html, h1, h2, h3, p, a, button {
+      font-family: 'Inter', sans-serif !important;
+    }
+
+    /* Contenedor principal con espaciado elástico proporcional */
+    .apple-grid-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem; /* 12px convertido */
+      padding: 0;
+      width: 100%;
+      background-color: #ffffff;
+    }
+
+    /* ==========================================================================
+       2. COMPONENTES DE NAVEGACIÓN Y HERO REFACTORIZADOS
+       ========================================================================== */
+    .logo {
+      width: 5rem !important; /* 80px convertido */ 
+      height: auto !important;
+      display: block;
+      margin-top: 0 !important;
+      filter: drop-shadow(0 0.125rem 0.5rem rgba(0,0,0,0.2));
+      transition: transform 0.3s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.03);
+    }
+
+    #navbarText {
+      flex-grow: 0 !important; 
+      width: auto !important;  
+      margin-left: 0 !important;
+    }
+      
+    .navbar-brand {
+      margin-right: 0.9375rem !important; /* 15px convertido */
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    .nav-link {
+      font-weight: 600 !important;      
+      font-size: 0.95rem !important;        
+      color: #1c1c1e !important;            
+      letter-spacing: 0.05em !important;
+      transition: color 0.25s ease !important;
+      padding: 0.5rem 0 !important; /* 8px convertido */
+      line-height: 1.4 !important; 
+    }
+
+    .nav-link:hover {
+      color: #ffffff !important;           
+      text-shadow: 0 0.0625rem 0.25rem rgba(0,0,0,0.1);
+    }
+
+    .navbar {
+      background-color: #FCD116 !important;
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px); 
+      border-bottom: 0.0625rem solid rgba(255, 255, 255, 0.2);
+      padding: 0.9375rem 1.25rem !important; /* 15px 20px convertido */
+    }
+
+    .container {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+    }
+
+    .navbar-collapse {
+      width: 100%;
+    }
+
+    .navbar-nav {
+      font-weight: 600 !important;
+      display: flex !important;
+      flex-direction: column !important; 
+      gap: 0.9375rem; /* 15px convertido */
+      padding: 1.25rem 0 0.625rem 0 !important; /* 20px 0 10px 0 convertido */
+      width: 100%;
+      text-align: center;
+    }
+
+    .contenedor-hero-principal {
+      position: relative;
+      width: 100%;
+      height: 100vh;      
+      overflow: hidden;    
+    }
+
+    .imagen-banner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; 
+      object-position: center 20%; 
+      display: block;
+    }
+    
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center; 
+      align-items: center;     
+      z-index: 5;              
+      color: #ffffff;   
+      text-align: center;
+      padding: 0 1.25rem; /* 20px convertido */
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.5) 100%);
+    }
+
+    .overlay h1 {
+      font-size: calc(2.2rem + 1.8vw); /* Fórmula fluida adaptativa */
+      font-weight: 700;
+      margin-bottom: 0.625rem; /* 10px convertido */
+      text-shadow: 0 0.25rem 0.9375rem rgba(0, 0, 0, 0.75), 0 0.125rem 0.25rem rgba(0, 0, 0, 0.5);
+    }
+    
+    .overlay a {
+      font-size: 1.2rem;
+      font-weight: 700;                
+      color: #FFCC33 !important;
+      text-decoration: none;
+      text-transform: uppercase;       
+      letter-spacing: 0.15em;
+    }
+
+    .overlay a:hover {
+      opacity: 0.85;
+    }
+
+    .cta_button {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff !important;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 1.875rem; /* 12px 30px convertido */
+      border: 0.125rem solid #ffffff;
+      border-radius: 0.25rem;      
+      background-color: transparent;  
+      transition: all 0.3s ease;
+      box-shadow: 0 0.25rem 0.9375rem rgba(0, 0, 0, 0.3);
+      margin-top: 0.9375rem;
+    }
+
+    .cta_button:hover {
+      background-color: #FFCC33 !important;
+      border-color: #FFCC33;
+      color: #1c1c1e !important; 
+      box-shadow: 0 0.375rem 1.25rem rgba(255, 204, 51, 0.4);
+      transform: translateY(-0.125rem); 
+    }
+
+    /* ==========================================================================
+       3. SECCIONES MACRO (PROPORCIONALES)
+       ========================================================================== */
+    .seccion-macro {
+      width: 100%;
+      margin: 0;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .seccion-temporada-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3.75rem 1.5rem; /* 60px 24px convertido */
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.4) 100%), 
+                  url('img/promocional.jpg') no-repeat center center;
+      background-size: cover;
+      color: #ffffff;
+    }
+
+    .seccion-temporada-hero h2 {
+      font-size: calc(2.5rem + 2.5vw); /* Fórmula fluida adaptativa */
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem; /* 20px convertido */
+      max-width: 56.25rem; /* 900px convertido */
+    }
+
+    .seccion-temporada-hero p {
+      font-size: 1.5rem;
+      line-height: 1.6;
+      color: #e5e5ea;
+      max-width: 42.5rem; /* 680px convertido */
+      margin-bottom: 2.75rem; /* 44px convertido */
+    }
+
+    .btn-apple-action {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ffffff !important;
+      background-color: #0066cc;
+      padding: 1rem 2.375rem; /* 16px 38px convertido */
+      border-radius: 1.875rem; /* 30px convertido */
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+      box-shadow: 0 0.25rem 0.9375rem rgba(0, 102, 204, 0.2);
+      border: none;
+    }
+
+    .btn-apple-action:hover {
+      background-color: #0077ed;
+      transform: scale(1.02);
+      box-shadow: 0 0.5rem 1.5rem rgba(0, 102, 204, 0.35);
+    }
+
+    .seccion-temporada-hero .btn-apple-action {
+      background-color: #ffffff;
+      color: #000000 !important;
+      box-shadow: 0 0.25rem 0.9375rem rgba(255, 255, 255, 0.15);
+    }
+
+    .seccion-temporada-hero .btn-apple-action:hover {
+      background-color: #f5f5f7;
+      box-shadow: 0 0.5rem 1.5rem rgba(255, 255, 255, 0.3);
+    }
+
+    .seccion-cinema-hub {
+      height: 110vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-video-bg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate(-50%, -50%) scale(1.25); 
+      z-index: 1;
+    }
+
+    .cinema-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 100%);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.5rem; /* 24px convertido */
+    }
+
+    .cinema-overlay h2 {
+      font-size: calc(2.2rem + 1.8vw); /* Fórmula fluida adaptativa */
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-transform: uppercase;
+      text-align: center;
+      margin: 0;
+      text-shadow: 0 0.25rem 1.25rem rgba(0,0,0,0.6);
+      max-width: 62.5rem; /* 1000px convertido */
+    }
+
+    /* ==========================================================================
+       4. MAPA INTERACTIVO Y POPUPS (RESILIENTES)
+       ========================================================================== */
+    .seccion-sucursales-hub {
+      background: #727273;
+      border-top: 0.125rem solid rgba(0, 102, 204, 0.3); 
+      color: #ffffff;
+      min-height: auto; 
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 3.75rem 0; /* 60px convertido */
+    }
+
+    .hub-header {
+      text-align: center;
+      margin-bottom: 1.25rem; /* 20px convertido */
+    }
+
+    .hub-header h2 {
+      font-size: calc(2.2rem + 1.8vw); /* Fórmula fluida adaptativa */
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 0.75rem; /* 12px convertido */
+      text-shadow: 0 0.25rem 0.625rem rgba(0,0,0,0.5);
+    }
+
+    .cta-mapa {
+      font-size: 1.2rem;
+      color: #a1a1a6;
+      font-weight: 400;
+      max-width: 46.875rem; /* 750px convertido */
+      margin: 0 auto;
+      letter-spacing: 0.02em;
+    }
+
+    .mapa-google-style-wrapper {
+      position: relative;
+      background: #111625;
+      border: 0.0625rem solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.75rem; /* 28px convertido */
+      width: 92%;
+      max-width: 87.5rem; /* 1400px convertido de seguridad */
+      margin: 0 auto;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2.1875rem 4.375rem rgba(0, 0, 0, 0.8);
+      aspect-ratio: 16 / 10;
+    }
+
+    .mapa-imagen-base {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; 
+      object-position: center; 
+      padding: 0; 
+      user-select: none;
+    }
+
+    .pin-maps {
+      position: absolute;
+      width: 2rem; /* 32px convertido */
+      height: 2rem; /* 32px convertido */
+      background: #ff7657;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg) translate(0%, 0%);
+      cursor: pointer;
+      z-index: 20;
+      filter: drop-shadow(0 0.375rem 0.625rem rgba(0,0,0,0.6));
+      transform-origin: 0% 100%; 
+      transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .pin-maps::after {
+      content: '';
+      width: 0.875rem; /* 14px convertido */
+      height: 0.875rem; /* 14px convertido */
+      background: #ffffff;
+      position: absolute;
+      border-radius: 50%;
+      top: 0.5625rem; /* 9px convertido */
+      left: 0.5625rem; /* 9px convertido */
+    }
+
+    .pin-maps:hover {
+      background: #FF512F;
+      transform: rotate(-45deg) scale(1.35);
+      z-index: 30;
+      filter: drop-shadow(0 0.5rem 0.9375rem rgba(252,209,22,0.5));
+    }
+
+    .pin-peten { top: 21.0%; left: 59.5%; }
+    .pin-xela { top: 62.2%; left: 33.2%; }
+    .pin-gt { top: 63.8%; left: 45.8%; }
+    .pin-escuintla { top: 69.5%; left: 41.8%; }
+    .pin-izabal { top: 48.5%; left: 72.0%; } 
+
+    .google-infocard {
+      position: absolute;
+      bottom: 1.875rem; /* 30px convertido */
+      left: 1.875rem; /* 30px convertido */
+      width: calc(100% - 3.75rem);
+      max-width: 23.75rem; /* 380px convertido */
+      background: rgba(20, 20, 25, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 0.0625rem solid rgba(255, 255, 255, 0.15);
+      border-radius: 1.5rem; /* 24px convertido */
+      padding: 1.625rem; /* 26px convertido */
+      box-shadow: 0 1.5625rem 3.125rem rgba(0, 0, 0, 0.7);
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(1.25rem); /* 20px convertido */
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .google-infocard.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .btn-close-popup {
+      position: absolute;
+      top: 0.9375rem; /* 15px convertido */
+      right: 0.9375rem; /* 15px convertido */
+      background: transparent;
+      border: none;
+      color: #86868b;
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 110;
+    }
+
+    .google-infocard h4 { 
+      font-size: 1.35rem; font-weight: 700; margin-bottom: 0.5rem; color: #ffffff;
+    }
+
+    .google-infocard p { 
+      font-size: 0.9rem; color: #a1a1a6; line-height: 1.5; margin-bottom: 0.875rem; 
+    }
+
+    .vr-contenedor-iframe-style {
+      position: relative;
+      padding-bottom: 65%; 
+      height: 0;
+      overflow: hidden;
+      border-radius: 0.875rem; /* 14px convertido */
+      border: 0.0625rem solid rgba(255, 255, 255, 0.15);
+      background: #000;
+      box-shadow: 0 0.5rem 1.25rem rgba(0,0,0,0.4);
+    }
+
+    .vr-contenedor-iframe-style iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    
+    /* ==========================================================================
+       5. FOOTER ELÁSTICO
+       ========================================================================== */
+    .apple-footer {
+      background-color: #0F0F11 !important;
+      color: #9ca3af;
+      padding: 4.375rem 0 1.875rem 0; /* 70px 0 30px 0 convertido */
+      font-size: 0.8125rem; /* 13px convertido */
+      border-top: 0.0625rem solid rgba(255, 255, 255, 0.06);
+    }
+
+    .apple-footer-wrapper {
+      max-width: 75rem; /* 1200px convertido */
+      margin: 0 auto;
+      padding: 0 1.5rem; /* 24px convertido */
+    }
+
+    .apple-footer-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 2rem; /* 32px convertido */
+      padding-bottom: 2.5rem; /* 40px convertido */
+      border-bottom: 0.0625rem solid #333333;
+    }
+
+    .apple-footer-col h3 {
+      color: #ffffff;
+      font-size: 0.75rem; /* 12px convertido */
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+
+    .apple-footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .apple-footer-col ul li {
+      margin-bottom: 0.75rem;
+    }
+
+    .apple-footer-col ul li a {
+      color: #9ca3af;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+
+    .apple-footer-col ul li a:hover {
+      color: #FCD116;
+      transform: translateX(0.25rem);
+    }
+
+    .apple-footer-base {
+      padding-top: 1.5625rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;  
+      color: #6b7280;
+      gap: 0.9375rem;
+    }
+
+    .apple-footer-legal a {
+      color: #86868b;
+      text-decoration: none;
+      margin-left: 0.9375rem;
+    }
+
+    .apple-footer-legal a:hover {
+      color: #FCD116;
+    }
+    
+    /* ==========================================================================
+       6. GRID DE RESILIENCIA (PANTALLA DIVIDIDA / MOVIMIENTO LIBRE)
+       ========================================================================== */
+    @media (min-width: 40rem) {
+      .apple-footer-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+      }
+      .apple-footer-base { 
+        flex-direction: row; 
+        text-align: left; 
+      }
+    }
+
+    @media (min-width: 62rem) {
+      .navbar {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        height: 5rem !important; /* 80px convertido */
+      }
+
+      .container {
+        height: 100% !important;
+        justify-content: center !important;
+        max-width: 72rem;
+      }
+
+      .navbar-collapse {
+        height: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        width: auto;
+      }
+
+      .navbar-nav {
+        flex-direction: row !important; 
+        gap: 0 !important;
+        padding: 0 !important;
+      }
+
+      .nav-link {
+        margin-left: 1.125rem; /* 18px convertido */
+        margin-right: 1.125rem;
+        line-height: 5rem !important; 
+      }
+
+      .apple-footer-grid { 
+        grid-template-columns: repeat(4, 1fr); 
+      }
+    }
+
+    /* ==========================================================================
+       7. SISTEMA DE COMPENSACIÓN EXTREMA CONTINUA (HASTA EL 500% / RETINA / 8K)
+       ========================================================================== */
+    /* Resoluciones Ultra-Anchas o reducción de zoom inverso progresiva */
+    @media (min-width: 110rem) { html { font-size: 22px; } }
+    @media (min-width: 150rem) { html { font-size: 30px; } }
+    @media (min-width: 190rem) { html { font-size: 38px; } }
+    @media (min-width: 240rem) { html { font-size: 48px; } }
+    @media (min-width: 290rem) { html { font-size: 58px; } }
+    
+    /* INTERCEPTACIÓN MÁXIMA AL 500%: Mantiene las proporciones perfectas e intactas */
+    @media (min-width: 340rem) { html { font-size: 80px; } }

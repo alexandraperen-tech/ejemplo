@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario - Transportes Victoria</title>
+    <link rel="icon" type="image/x-icon" href="img/logo.ico">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilo_formulario.css">
+</head>
+<body>
+
+  <div class="apple-grid-container">
+    
+    <nav class="navbar navbar-expand-lg px-4">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <img class="logo" src="img/logo.png" alt="Transportes Victoria">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarText">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nuestra Historia</a></li>
+            <li class="nav-item"><a class="nav-link" href="transporte.html">Vehículos</a></li>
+            <li class="nav-item"><a class="nav-link" href="formulario.html">Tu Vehículo</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="seccion-estudio-layout">
+      <div class="layout-grid">
+        
+        <div class="guia-texto-space">
+          <h2>Estudio de<br>Flotas.</h2>
+          <p class="mt-4 guia-texto-descripcion">Optimiza la logística de tu negocio con nuestro <span class="text-highlight-white">cotizador interactivo</span>. Obtén <span class="text-highlight-white">tarifas fijas transparentes</span> en Quetzales, opciones personalizadas y asignación de <span class="text-highlight-white">pilotos certificados</span> de manera inmediata.</p>
+          <div class="mt-4 d-flex align-items-center gap-2" style="color: #faca0c; font-weight: 600; font-size: 0.9rem;">
+            <span style="display: inline-block; width: 8px; height: 8px; background-color: #faca0c; border-radius: 50%;"></span>
+            Válido para toda la República de Guatemala
+          </div>
+
+          <div class="trust-badges-container mt-5">
+            <p class="trust-title">RESPALDADOS POR LA CONFIANZA DE:</p>
+            <div class="trust-grid">
+              <div class="trust-logo-wrapper">
+                <a href="https://www.cofino.la/gt" target="_blank"><img src="img/respaldo_cofino.webp" alt="INTECAP Certificado" class="trust-logo"></a>
+              </div>
+              <div class="trust-logo-wrapper">
+                <a href="https://www.detektor.com.gt/" target="_blank"><img src="img/respaldo_detektor.png" alt="AGEXPORT Guatemala" class="trust-logo"></a>
+              </div>
+              <div class="trust-logo-wrapper">
+                <a href="https://www.corporacionbi.com/gt/bancoindustrial/" target="_blank"><img src="img/respaldo_bancoindustrial.png" alt="Cámara de la Construcción" class="trust-logo"></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="form-abstract-card position-relative">
+
+            <form id="formularioFlotas" action="procesar.php" method="POST" novalidate>
+              
+              <div class="border-bottom pb-3 mb-4 border-secondary border-opacity-25">
+                <h6 class="text-warning fw-bold small text-uppercase mb-3">01 | DATOS DEL SOLICITANTE (INDIVIDUAL)</h6>
+                
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="primer_nombre" class="form-label small fw-medium text-secondary m-1">Primer Nombre<span class="required-dot">*</span></label>
+                    <input type="text" 
+                           name="primer_nombre" 
+                           class="form-control" 
+                           id="primer_nombre" 
+                           placeholder="Ej. Juan" 
+                           required 
+                           minlength="2" 
+                           maxlength="30" 
+                           pattern="^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+$" 
+                           autocomplete="given-name">
+                    <div class="msg-error" id="error-primer_nombre">Ingresa un nombre válido (solo letras, 2 a 30 caracteres).</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="primer_apellido" class="form-label small fw-medium text-secondary m-1">Primer Apellido<span class="required-dot">*</span></label>
+                    <input type="text" 
+                           name="primer_apellido" 
+                           class="form-control" 
+                           id="primer_apellido" 
+                           placeholder="Ej. Pérez" 
+                           required 
+                           minlength="2" 
+                           maxlength="30" 
+                           pattern="^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+$" 
+                           autocomplete="family-name">
+                    <div class="msg-error" id="error-primer_apellido">Ingresa un apellido válido (solo letras, 2 a 30 caracteres).</div>
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label for="dpi" class="form-label small fw-medium text-secondary m-1">DPI (13 dígitos)<span class="required-dot">*</span></label>
+                    <input type="text" 
+                           name="dpi_personal" 
+                           class="form-control" 
+                           id="dpi" 
+                           placeholder="2514123450101" 
+                           required 
+                           minlength="13" 
+                           maxlength="13" 
+                           pattern="[0-9]{13}" 
+                           inputmode="numeric">
+                    <div class="msg-error" id="error-dpi">El DPI debe contener exactamente 13 números.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="telefono_personal" class="form-label small fw-medium text-secondary m-1">Teléfono Personal<span class="required-dot">*</span></label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-dark border-secondary text-warning fw-bold">+502</span>
+                      <input type="text" 
+                             name="telefono_personal" 
+                             class="form-control" 
+                             id="telefono_personal" 
+                             placeholder="55021234" 
+                             required
+                             minlength="8" 
+                             maxlength="8" 
+                             pattern="[0-9]{8}" 
+                             inputmode="numeric">
+                    </div>
+                    <div class="msg-error" id="error-telefono_personal">Ingresa un teléfono válido de 8 dígitos.</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="correo" class="form-label small fw-medium text-secondary m-1">Correo Electrónico<span class="required-dot">*</span></label>
+                  <input type="email" 
+                         name="correo_personal" 
+                         class="form-control" 
+                         id="correo" 
+                         placeholder="ejemplo@gmail.com" 
+                         required 
+                         maxlength="40" 
+                         pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$" 
+                         autocomplete="email">
+                  <div class="msg-error" id="error-correo">Ingresa un correo Gmail válido (ejemplo@gmail.com).</div>
+                </div>
+
+                <div class="mb-2">
+                  <label class="form-label small fw-medium text-secondary d-block m-1">Modalidad de Ruta<span class="required-dot">*</span></label>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="modalidad_ruta" id="rutaUrbana" value="urbana" checked>
+                    <label class="form-check-label small text-white" for="rutaUrbana">Ruta Urbana (Metropolitana)</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="modalidad_ruta" id="rutaDepartamental" value="departamental">
+                    <label class="form-check-label small text-white" for="rutaDepartamental">Ruta Departamental (Nacional)</label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <h6 class="text-warning fw-bold small text-uppercase mb-3">02 | CONFIGURACIÓN DEL VIAJE</h6>
+
+                <div class="row g-3 mb-3">
+                  <div class="col-md-12">
+                    <label for="vehiculo" class="form-label small fw-medium text-secondary m-1">Modelo de Vehículo<span class="required-dot">*</span></label>
+                    <select name="modelo_vehiculo" class="form-select" id="vehiculo" required>
+                      <option value="" disabled selected>Selecciona el tipo de unidad</option>
+                      <option value="Toyota Commuter">Toyota Commuter (15 Pasajeros)</option>
+                      <option value="Nissan Urvan">Nissan Urvan (12 Pasajeros)</option>
+                      <option value="Hyundai Solati">Hyundai Solati (17 Pasajeros)</option>
+                    </select>
+                    <div class="msg-error" id="error-vehiculo">Por favor selecciona un vehículo.</div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="ruta_destino" class="form-label small fw-medium text-secondary m-1">Ruta del Servicio / Destino<span class="required-dot">*</span></label>
+                  <select name="ruta_destino" class="form-select" id="ruta_destino" required>
+                    <option value="" disabled selected>Selecciona tu destino de interés</option>
+                    <option value="Antigua Guatemala">Guate - Antigua Guatemala (45 km) - Q650.00</option>
+                    <option value="Quetzaltenango">Guate - Quetzaltenango / Xela (200 km) - Q1,800.00</option>
+                    <option value="Panajachel">Guate - Panajachel / Atitlán (115 km) - Q1,400.00</option>
+                    <option value="Coban">Guate - Cobán V.P. (215 km) - Q2,200.00</option>
+                    <option value="Peten">Guate - Petén / Flores (500 km) - Q4,500.00</option>
+                  </select>
+                  <div class="msg-error" id="error-ruta_destino">Selecciona un destino de la lista.</div>
+                </div>
+
+                <div class="p-3 rounded d-flex align-items-center justify-content-between" style="background-color: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                  <div>
+                    <label class="form-check-label small fw-medium d-block text-white" for="piloto_certificado">Servicio con Piloto Certificado</label>
+                    <span style="font-size: 0.75rem; color: rgba(255,255,255,0.7);">Personal capacitado para rutas nacionales</span>
+                  </div>
+                  <div class="form-check form-switch m-0 p-0" style="padding-left: 2.5em !important;">
+                    <input class="form-check-input" type="checkbox" name="piloto_certificado" id="piloto_certificado" value="1" checked>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-submit">ENVIAR REQUERIMIENTOS</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="apple-footer">
+      <div class="apple-footer-wrapper">
+        <div class="apple-footer-grid">
+          <div class="apple-footer-col">
+            <h3>Menú</h3>
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="nosotros.html">Nuestra Historia</a></li>
+              <li><a href="transporte.html">Vehículos</a></li>
+              <li><a href="formulario.html">Tu Vehículo</a></li>
+            </ul>
+          </div>
+          <div class="apple-footer-col">
+            <h3>Recursos</h3>
+            <ul>
+              <li><a href="pdf/terminos_de_uso_legales_transportes_victoria.pdf" target="_blank">Políticas y Condiciones</a></li>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSf0J5VmENguMIjOzmPn3qJQGjRWftmCUpH9EHE938iCxI7PUg/viewform?usp=publish-editor" target="_blank">Libro de Reclamaciones</a></li>
+              <li><a href="https://tally.so/r/ODyaya" target="_blank">Términos de Uso</a></li>
+            </ul>
+          </div>
+          <div class="apple-footer-col">
+            <h3>Secciones rápidas</h3>
+            <ul>
+              <li><a href="pdf/FAQs Corporativo Centro de Ayuda Interactivo.pdf" target="_blank">Preguntas y Respuestas</a></li>
+              <li><a href="https://momento360.com/e/u/46135747cd6740f8b20db85a0ad0122f?utm_campaign=embed&utm_source=other&utm_medium=embed&heading=1.77&pitch=14.7&field-of-view=87&size=medium&display-plan=true">Ubícanos</a></li>
+            </ul>
+          </div>
+          <div class="apple-footer-col">
+            <h3>Ínformate antes de abordar</h3>
+            <ul>
+              <li><a href="https://www.facebook.com/share/1CtF2S2Q8m/">Facebook</a></li>
+              <li><a href="https://x.com/DGTes">X</a></li>
+              <li><a href="https://www.instagram.com/dgtes?igsh=ODBleGg5eTlsbzB0">Instagram</a></li>
+              <li><a href="https://www.tiktok.com/@nuevadgt?lang=es-419&is_from_webapp=1&sender_device=mobile&sender_web_id=7302610600474281477">Tik Tok</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="apple-footer-base">
+          <div>Copyright © 2026 Transportes Victoria. Todos los derechos reservados.</div>
+          <div class="apple-footer-legal">
+            <a href="#">Más que Transporte llevamos Confianza</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script src="java_formulario.js"></script>
+</body>
+</html>
